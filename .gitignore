@@ -1,0 +1,9 @@
+node_modules/
+.env
+.expo/
+dist/
+storage/
+*.log
+.DS_Store
+mobile/android/
+mobile/ios/

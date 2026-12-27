@@ -1,0 +1,24 @@
+# Production: runs beside icon-services on the same VPS and uses its PostgreSQL and Caddy.
+#   docker compose up -d --build
+name: attendance
+
+services:
+  attendance-api:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    init: true
+    security_opt: ['no-new-privileges:true']
+    volumes: ['photos:/app/storage']
+    networks: [icon]
+    logging:
+      driver: json-file
+      options: { max-size: '20m', max-file: '5' }
+
+volumes:
+  photos:
+
+networks:
+  icon:
+    name: icon_default
+    external: true
